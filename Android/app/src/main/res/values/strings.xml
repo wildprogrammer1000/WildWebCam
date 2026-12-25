@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">WildWebCam</string>
+    <string name="forget_mac">기억한 Mac 삭제</string>
+</resources>

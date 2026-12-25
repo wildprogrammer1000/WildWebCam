@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSMotionUsageDescription</key>
+    <string>기기를 돌리면 카메라 조작부도 같은 방향으로 전환합니다.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_wildwebcam._tcp</string>
+    </array>
+</dict>
+</plist>

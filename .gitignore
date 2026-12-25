@@ -1,0 +1,15 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+build/
+dist/
+*.xcuserstate
+xcuserdata/
+local.properties
+.gradle/
+.kotlin/
+.idea/
+*.iml
+*.jks
+*.keystore

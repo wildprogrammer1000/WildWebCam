@@ -1,0 +1,375 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04F48EC4E193AF3F2C9ADEFB /* H264Encoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B8689495D4ED5FD626EA8F /* H264Encoder.swift */; };
+		2F892A0EA44627C929ADF2D3 /* StreamServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BBFAFD3ACECA8016577A4F /* StreamServer.swift */; };
+		3F5473A334783DC885251726 /* Capture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 223D6FBA621EF8E8A0A78B92 /* Capture.swift */; };
+		F0A5AC7B3C4DE002E9876101 /* CameraOrientation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E14B09C3230D17FD238721 /* CameraOrientation.swift */; };
+		46870236BF702B2CCB19662B /* WildWebCamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E3F5D57CB3F4CFAC44AA1A9 /* WildWebCamApp.swift */; };
+		5E921CCC1801408717E1F118 /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 052225742BD770E65F7A13E1 /* Pairing.swift */; };
+		5B1506DB23A14C749A559501 /* CameraOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CB90BF5418C4C02AC378B57 /* CameraOptions.swift */; };
+		8FA3134AEE2C1B50405C3B19 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F5FC5A84AAF764CFBF7A3D8 /* Foundation.framework */; };
+		F241E4F791689636EE3775FF /* TestCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA768026E7B768CCD42CC87 /* TestCamera.swift */; };
+		FCB62295CD7E43FEEA28C322 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F3A1430D27A6A062B46116A1 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		052225742BD770E65F7A13E1 /* Pairing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Pairing.swift; path = ../Shared/Pairing.swift; sourceTree = "<group>"; };
+		1CB90BF5418C4C02AC378B57 /* CameraOptions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CameraOptions.swift; path = ../Shared/CameraOptions.swift; sourceTree = "<group>"; };
+		223D6FBA621EF8E8A0A78B92 /* Capture.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Capture.swift; sourceTree = "<group>"; };
+		A8E14B09C3230D17FD238721 /* CameraOrientation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CameraOrientation.swift; sourceTree = "<group>"; };
+		75BBFAFD3ACECA8016577A4F /* StreamServer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StreamServer.swift; sourceTree = "<group>"; };
+		7C4DAC6C1D7C0F4EEFF2F34D /* WildWebCam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WildWebCam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E3F5D57CB3F4CFAC44AA1A9 /* WildWebCamApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WildWebCamApp.swift; sourceTree = "<group>"; };
+		9F5FC5A84AAF764CFBF7A3D8 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		EAA768026E7B768CCD42CC87 /* TestCamera.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestCamera.swift; sourceTree = "<group>"; };
+		F1B8689495D4ED5FD626EA8F /* H264Encoder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = H264Encoder.swift; sourceTree = "<group>"; };
+		F3A1430D27A6A062B46116A1 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1694BBA5CA2FE94A64F2836 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FA3134AEE2C1B50405C3B19 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1216AD441EE5149450CD0313 = {
+			isa = PBXGroup;
+			children = (
+				B5CA04CE65FFE23EEE34469A /* Products */,
+				44DDF283359DD510373C79EC /* Frameworks */,
+				3CB4373CEAA049C74238A7CE /* WildWebCam */,
+				052225742BD770E65F7A13E1 /* Pairing.swift */,
+				1CB90BF5418C4C02AC378B57 /* CameraOptions.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		3CB4373CEAA049C74238A7CE /* WildWebCam */ = {
+			isa = PBXGroup;
+			children = (
+				223D6FBA621EF8E8A0A78B92 /* Capture.swift */,
+				A8E14B09C3230D17FD238721 /* CameraOrientation.swift */,
+				F1B8689495D4ED5FD626EA8F /* H264Encoder.swift */,
+				9E3F5D57CB3F4CFAC44AA1A9 /* WildWebCamApp.swift */,
+				75BBFAFD3ACECA8016577A4F /* StreamServer.swift */,
+				EAA768026E7B768CCD42CC87 /* TestCamera.swift */,
+				F3A1430D27A6A062B46116A1 /* Assets.xcassets */,
+			);
+			name = WildWebCam;
+			path = WildWebCam;
+			sourceTree = "<group>";
+		};
+		44DDF283359DD510373C79EC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				50CA4EAE771FFB0AE0BF606E /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		50CA4EAE771FFB0AE0BF606E /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				9F5FC5A84AAF764CFBF7A3D8 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		B5CA04CE65FFE23EEE34469A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7C4DAC6C1D7C0F4EEFF2F34D /* WildWebCam.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		50212403DEF7634581226BB9 /* WildWebCam */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1AEF62F36FB5B3F9EDA7E2E5 /* Build configuration list for PBXNativeTarget "WildWebCam" */;
+			buildPhases = (
+				87F71D587BF2BA296D3274B8 /* Sources */,
+				A1694BBA5CA2FE94A64F2836 /* Frameworks */,
+				A64E2BC1D17FF00E23C622CB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WildWebCam;
+			productName = WildWebCam;
+			productReference = 7C4DAC6C1D7C0F4EEFF2F34D /* WildWebCam.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AD9A26EBF28EF6C32DFC551E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 566230AF58211E86D10B3601 /* Build configuration list for PBXProject "WildWebCam" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1216AD441EE5149450CD0313;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B5CA04CE65FFE23EEE34469A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				50212403DEF7634581226BB9 /* WildWebCam */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A64E2BC1D17FF00E23C622CB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FCB62295CD7E43FEEA28C322 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		87F71D587BF2BA296D3274B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F5473A334783DC885251726 /* Capture.swift in Sources */,
+				F0A5AC7B3C4DE002E9876101 /* CameraOrientation.swift in Sources */,
+				04F48EC4E193AF3F2C9ADEFB /* H264Encoder.swift in Sources */,
+				46870236BF702B2CCB19662B /* WildWebCamApp.swift in Sources */,
+				2F892A0EA44627C929ADF2D3 /* StreamServer.swift in Sources */,
+				F241E4F791689636EE3775FF /* TestCamera.swift in Sources */,
+				5E921CCC1801408717E1F118 /* Pairing.swift in Sources */,
+				5B1506DB23A14C749A559501 /* CameraOptions.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5A5C33BD40E6696652C45982 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 347P2FAY7V;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WildWebCam/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WildWebCam;
+				INFOPLIST_KEY_NSCameraUsageDescription = "카메라를 미리 보고 승인한 Mac으로 영상을 전송합니다.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "같은 Wi-Fi의 Mac에서 이 기기를 찾고, 연결을 허용하면 카메라 영상을 전송합니다.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildsoft.relaycam;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		86641F919E2393D1639920B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8A7C7344ADD4BEA82D070F2C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CB246F00511F25184C1BEF51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 347P2FAY7V;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WildWebCam/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WildWebCam;
+				INFOPLIST_KEY_NSCameraUsageDescription = "카메라를 미리 보고 승인한 Mac으로 영상을 전송합니다.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "같은 Wi-Fi의 Mac에서 이 기기를 찾고, 연결을 허용하면 카메라 영상을 전송합니다.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wildsoft.relaycam;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1AEF62F36FB5B3F9EDA7E2E5 /* Build configuration list for PBXNativeTarget "WildWebCam" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB246F00511F25184C1BEF51 /* Release */,
+				5A5C33BD40E6696652C45982 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		566230AF58211E86D10B3601 /* Build configuration list for PBXProject "WildWebCam" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A7C7344ADD4BEA82D070F2C /* Debug */,
+				86641F919E2393D1639920B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AD9A26EBF28EF6C32DFC551E /* Project object */;
+}
