@@ -1,0 +1,16 @@
+name: wildwebcam
+services:
+  web:
+    image: ghcr.io/wildprogrammer1000/wildwebcam-web:${TAG:?required}
+    ports: ["127.0.0.1:13600:3000"]
+    restart: unless-stopped
+    env_file: mail.env
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      start_period: 8s
+      timeout: 4s
+      retries: 4

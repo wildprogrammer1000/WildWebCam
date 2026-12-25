@@ -1,0 +1,55 @@
+name: WildWebCam website
+on:
+  push:
+    branches: [main]
+    paths: ['Web/**', '.github/workflows/web.yml']
+  workflow_dispatch:
+concurrency:
+  group: wildwebcam-production
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and push by commit
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/wildprogrammer1000/wildwebcam-web:$GITHUB_SHA"
+          docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -t "$image" Web
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    needs: publish
+    permissions:
+      packages: read
+    steps:
+      - name: Update the website through a restricted SSH command
+        env:
+          KEY: ${{ secrets.WEBCAM_DEPLOY_KEY }}
+          HOSTS: ${{ secrets.WEBCAM_KNOWN_HOSTS }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          trap 'rm -f deploy_key known_hosts' EXIT
+          printf '%s\n' "$KEY" > deploy_key
+          printf '%s\n' "$HOSTS" > known_hosts
+          printf '%s' "$TOKEN" | ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=known_hosts -i deploy_key \
+            ubuntu@wildwebcam.seungjuh.com "deploy $GITHUB_SHA"
+          curl -fsS --retry 3 https://wildwebcam.seungjuh.com/ -o /dev/null
+          curl -fsSI https://wildwebcam.seungjuh.com/downloads/WildWebCam-0.2.0.dmg
