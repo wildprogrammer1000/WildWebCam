@@ -22,12 +22,6 @@ public struct CameraOptions: View {
         _draft = State(initialValue: settings.selected)
     }
 
-    private var resolutions: [VideoProfile] {
-        var seen = Set<String>()
-        return settings.profiles.sorted { $0.width * $0.height > $1.width * $1.height }
-            .filter { seen.insert($0.resolution).inserted }
-    }
-
     public var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
@@ -50,7 +44,7 @@ public struct CameraOptions: View {
                     VStack(alignment: .leading, spacing: 9) {
                         Text("촬영 해상도").font(.system(size: 14, weight: .semibold))
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                            ForEach(resolutions, id: \.resolution) { option in
+                            ForEach(settings.resolutions, id: \.resolution) { option in
                                 choice(active: option.resolution == draft.resolution, height: 59) {
                                     draft = settings.closest(to: draft, resolution: option.resolution)
                                 } label: {
@@ -117,6 +111,15 @@ public struct CameraOptions: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(active ? .isSelected : [])
+    }
+}
+
+public extension VideoSettings {
+    /// One representative per size, regardless of the number of available frame rates.
+    var resolutions: [VideoProfile] {
+        var seen = Set<String>()
+        return profiles.sorted { $0.width * $0.height > $1.width * $1.height }
+            .filter { seen.insert($0.resolution).inserted }
     }
 }
 

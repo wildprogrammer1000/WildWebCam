@@ -25,6 +25,16 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(settings.closest(to: fhd, resolution: hd.resolution), hd)
     }
 
+    func testMenuGroupsSizesAndKeepsSupportedRate() {
+        let hd60 = VideoProfile(width: 1280, height: 720, fps: 60)
+        let uhd = VideoProfile(width: 3840, height: 2160, fps: 30)
+        let settings = VideoSettings(front: true, profiles: [hd, fhd, hd60, uhd], selected: fhd)
+        XCTAssertEqual(settings.resolutions.map(\.resolution), [uhd.resolution, fhd.resolution, hd.resolution])
+        XCTAssertEqual(settings.closest(to: fhd, resolution: hd.resolution), hd60)
+        XCTAssertEqual(settings.closest(to: fhd, resolution: uhd.resolution), uhd)
+        XCTAssertEqual(settings.choices(for: hd.resolution), [hd, hd60])
+    }
+
     func testInvalidOrAmbiguousProfilesRejected() throws {
         let invalid = VideoProfile(width: 3840, height: 2160, fps: 61)
         for list in [[], [hd, hd], [hd, invalid], [fhd]] as [[VideoProfile]] {

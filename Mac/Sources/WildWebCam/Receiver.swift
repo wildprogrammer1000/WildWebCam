@@ -17,7 +17,7 @@ final class Receiver {
     private let socket = Transport()
     private let renderQueue = DispatchQueue(label: "cam.render", qos: .userInitiated)
     private let slot = DispatchSemaphore(value: 1)
-    private let camera = OBSCamera()
+    private let camera = CameraOutput()
     private lazy var compositor = Compositor()
     private var commandChannel: Channel?
     private var output = false
@@ -187,7 +187,10 @@ final class Studio: ObservableObject {
     }
 
     func connect(_ device: CameraDevice) {
-        guard receiver == nil else { return }
+        guard selected?.route != device.route else { return }
+        // Drop the previous preview and stop the camera sink before opening another camera.
+        // Queued events from the old receiver are ignored by the identity check below.
+        if receiver != nil { disconnect() }
         selected = device
         let next = Receiver()
         receiver = next

@@ -4,11 +4,10 @@ import CoreVideo
 import Foundation
 
 /// Single producer, called on the renderer's serial queue. This is the output
-/// (sink) side of the installed OBS camera extension, not a capture session.
-final class OBSCamera {
-    // OBSCameraDeviceUUID in OBS's mac-camera-extension Info.plist. Never fall
-    // back to a similarly named device: the feed may contain private video.
-    private static let deviceUID = "7626645E-4425-469E-9D8B-97E0FA59AC75"
+/// (sink) side of the WildWebCam camera extension, not a capture session.
+final class CameraOutput {
+    // Must match Mac/Camera/Extension.swift. Never fall back to a different camera.
+    static let deviceUID = "FD904591-5E03-4FC4-9FB3-C497E0BE6E33"
 
     private struct Output {
         let device: CMIODeviceID
@@ -37,26 +36,26 @@ final class OBSCamera {
         var pointer: Unmanaged<CMSimpleQueue>?
         let queueStatus = CMIOStreamCopyBufferQueue(output.stream, { _, _, _ in }, nil, &pointer)
         guard queueStatus == noErr, let queue = pointer?.takeRetainedValue() else {
-            throw CameraError("OBS 가상 카메라의 영상 큐를 열 수 없습니다.", status: queueStatus)
+            throw CameraError("WildWebCam 카메라의 영상 큐를 열 수 없습니다.", status: queueStatus)
         }
         let status = CMIODeviceStartStream(output.device, output.stream)
         guard status == noErr else {
-            throw CameraError("OBS의 ‘가상 카메라 시작’ 기능을 끄고 다시 시도하세요.", status: status)
+            throw CameraError("WildWebCam 장치를 열 수 없습니다. 다른 WildWebCam 앱이 실행 중인지 확인하세요.", status: status)
         }
         active = (output, queue)
     }
 
     func send(_ buffer: CVPixelBuffer) throws {
         guard let (_, queue) = active else {
-            throw CameraError("OBS 가상 카메라가 시작되지 않았습니다.")
+            throw CameraError("WildWebCam 카메라가 시작되지 않았습니다.")
         }
 
-        // The extension has a one-frame queue. Never block decoding or build
+        // Only queue one frame. Never block decoding or build
         // up latency when the consumer is late; a sustained stall is an error.
         if CMSimpleQueueGetCount(queue) >= CMSimpleQueueGetCapacity(queue) {
             let now = ContinuousClock.now
             if let fullSince, now - fullSince > .seconds(3) {
-                throw CameraError("OBS 가상 카메라가 응답하지 않습니다. 출력을 다시 시작하세요.")
+                throw CameraError("WildWebCam 카메라가 응답하지 않습니다. 출력을 다시 시작하세요.")
             }
             fullSince = fullSince ?? now
             return
@@ -72,19 +71,19 @@ final class OBSCamera {
         if status != noErr {
             owned.release()
             if status != kCMSimpleQueueError_QueueIsFull {
-                throw CameraError("OBS 가상 카메라에 영상을 전달할 수 없습니다.", status: status)
+                throw CameraError("WildWebCam 카메라에 영상을 전달할 수 없습니다.", status: status)
             }
         }
     }
 
-    // The advertised OBS stream format describes its idle placeholder.
-    // Like the OBS producer, tag every live sample with its actual dimensions.
+    // The advertised camera stream format describes its idle placeholder.
+    // Tag every live sample with its actual dimensions.
     // Keep the same stream open across portrait/landscape transitions.
     static func makeSample(_ buffer: CVPixelBuffer) throws -> CMSampleBuffer {
         let width = CVPixelBufferGetWidth(buffer), height = CVPixelBufferGetHeight(buffer)
         guard max(width, height) == 1920, min(width, height) == 1080,
               CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_32BGRA else {
-            throw CameraError("OBS 출력에는 1920×1080 또는 1080×1920 BGRA 영상이 필요합니다.")
+            throw CameraError("WildWebCam 출력에는 1920×1080 또는 1080×1920 BGRA 영상이 필요합니다.")
         }
         let timing = CMSampleTimingInfo(duration: .invalid,
             presentationTimeStamp: CMClockGetTime(CMClockGetHostTimeClock()), decodeTimeStamp: .invalid)
@@ -92,7 +91,7 @@ final class OBSCamera {
             let format = try CMVideoFormatDescription(imageBuffer: buffer)
             return try CMSampleBuffer(imageBuffer: buffer, formatDescription: format, sampleTiming: timing)
         } catch {
-            throw CameraError("OBS용 \(width)×\(height) 영상 프레임을 생성할 수 없습니다.")
+            throw CameraError("카메라용 \(width)×\(height) 영상 프레임을 생성할 수 없습니다.")
         }
     }
 
@@ -111,7 +110,7 @@ final class OBSCamera {
             let uid: CFString? = copyProperty(id, kCMIODevicePropertyDeviceUID)
             return (uid as String?)?.uppercased() == deviceUID
         }) else {
-            throw CameraError("OBS Virtual Camera를 찾지 못했습니다. OBS에서 가상 카메라를 한 번 시작한 뒤 중지하고, 시스템 설정에서 카메라 확장을 허용하세요.")
+            throw CameraError("WildWebCam 장치가 없습니다. 시스템 설정에서 WildWebCam 카메라 확장을 허용하세요.")
         }
 
         // Scope to outputs instead of relying on the ordering of source/sink.
@@ -124,7 +123,7 @@ final class OBSCamera {
                 return Output(device: device, stream: stream)
             }
         }
-        throw CameraError("호환되는 OBS 가상 카메라 출력이 없습니다. OBS를 최신 버전으로 업데이트하세요.")
+        throw CameraError("WildWebCam 카메라 확장의 버전을 확인하세요.")
     }
 
     private static func address(_ selector: Int, scope: Int = kCMIOObjectPropertyScopeGlobal) -> CMIOObjectPropertyAddress {

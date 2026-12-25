@@ -13,3 +13,9 @@ local.properties
 *.iml
 *.jks
 *.keystore
+node_modules/
+.next/
+.env
+.env.*
+*.tsbuildinfo
+next-env.d.ts

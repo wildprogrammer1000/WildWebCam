@@ -26,7 +26,7 @@ final class OutputFormatTests: XCTestCase {
                 XCTAssertEqual(size.width, portrait ? 270 : 800, accuracy: 0.001)
                 XCTAssertEqual(size.height, portrait ? 480 : 450, accuracy: 0.001)
                 XCTAssertEqual(format.label, portrait ? "세로 9:16" : "가로 16:9")
-                let sample = try OBSCamera.makeSample(output)
+                let sample = try CameraOutput.makeSample(output)
                 let dimensions = CMVideoFormatDescriptionGetDimensions(try XCTUnwrap(sample.formatDescription))
                 XCTAssertEqual(Int(dimensions.width), format.width)
                 XCTAssertEqual(Int(dimensions.height), format.height)
@@ -39,6 +39,6 @@ final class OutputFormatTests: XCTestCase {
 
     func testUncompositedSensorFrameCannotBeSentAsOutput() throws {
         let source = try image(1280, 720)
-        XCTAssertThrowsError(try OBSCamera.makeSample(source))
+        XCTAssertThrowsError(try CameraOutput.makeSample(source))
     }
 }

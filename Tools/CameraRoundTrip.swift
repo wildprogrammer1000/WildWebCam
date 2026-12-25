@@ -3,12 +3,11 @@ import CoreMediaIO
 import CoreVideo
 import Foundation
 
-/// Opt-in, off-air test. Uses only the OBS extension's CMIO sink and source.
-/// swiftc Mac/Sources/WildWebCam/OBSCamera.swift Tools/CameraRoundTrip.swift -o .build/roundtrip
+/// Opt-in, off-air test. Uses only the WildWebCam extension's CMIO sink and source.
+/// swiftc Mac/Sources/WildWebCam/CameraOutput.swift Tools/CameraRoundTrip.swift -o .build/roundtrip
 /// .build/roundtrip --test-pattern
 @main
 struct CameraRoundTrip {
-    private static let obsUID = "7626645E-4425-469E-9D8B-97E0FA59AC75"
     private struct Pattern {
         let width: Int
         let height: Int
@@ -27,7 +26,7 @@ struct CameraRoundTrip {
 
     static func main() {
         guard CommandLine.arguments.dropFirst() == ["--test-pattern"] else {
-            print("방송·녹화 중에는 실행하지 마세요. 약 3초간 OBS Virtual Camera에 색상 막대를 보냅니다.")
+            print("방송·녹화 중에는 실행하지 마세요. 약 3초간 WildWebCam에 색상 막대를 보냅니다.")
             print("사용법: .build/roundtrip --test-pattern")
             exit(2)
         }
@@ -39,10 +38,10 @@ struct CameraRoundTrip {
     }
 
     private static func run() throws {
-        let device = try findOBS()
+        let device = try findCamera()
         let sources = try ids(device, kCMIODevicePropertyStreams, scope: kCMIODevicePropertyScopeInput)
         guard sources.count == 1, let source = sources.first else {
-            throw Failure("OBS Virtual Camera의 입력 스트림을 하나로 확인할 수 없습니다.")
+            throw Failure("WildWebCam의 입력 스트림을 하나로 확인할 수 없습니다.")
         }
         let patterns = [
             Pattern(width: 1920, height: 1080, colors: bars),
@@ -54,11 +53,11 @@ struct CameraRoundTrip {
         var rawQueue: Unmanaged<CMSimpleQueue>?
         let copy = CMIOStreamCopyBufferQueue(source, { _, _, _ in }, nil, &rawQueue)
         guard copy == noErr, let queue = rawQueue?.takeRetainedValue() else {
-            throw Failure("OBS 입력 큐를 열 수 없습니다. (\(copy))")
+            throw Failure("WildWebCam 입력 큐를 열 수 없습니다. (\(copy))")
         }
 
         let start = CMIODeviceStartStream(device, source)
-        guard start == noErr else { throw Failure("OBS 입력을 시작할 수 없습니다. (\(start))") }
+        guard start == noErr else { throw Failure("WildWebCam 입력을 시작할 수 없습니다. (\(start))") }
         defer {
             CMIODeviceStopStream(device, source)
             // CMIO transfers one retained CMSampleBuffer per dequeued element.
@@ -66,11 +65,11 @@ struct CameraRoundTrip {
                 Unmanaged<CMSampleBuffer>.fromOpaque(element).release()
             }
         }
-        let camera = OBSCamera()
+        let camera = CameraOutput()
         try camera.start()
         defer { camera.stop() }
 
-        print("OBS Virtual Camera → 1920×1080 → 1080×1920 → 1920×1080 전환 검사 중…")
+        print("WildWebCam → 1920×1080 → 1080×1920 → 1920×1080 전환 검사 중…")
         var counts = [0, 0, 0], received = 0
         let begin = ContinuousClock.now
         var nextSend = begin
@@ -99,9 +98,9 @@ struct CameraRoundTrip {
         }
         print("수신 \(received)프레임 · 가로 \(counts[0]) · 세로 \(counts[1]) · 다시 가로 \(counts[2])")
         guard counts.allSatisfy({ $0 >= 3 }) else {
-            throw Failure("일부 방향의 영상이 돌아오지 않았습니다. OBS 카메라 확장과 macOS 카메라 접근 권한을 확인하세요.")
+            throw Failure("일부 방향의 영상이 돌아오지 않았습니다. WildWebCam 카메라 확장과 macOS 카메라 접근 권한을 확인하세요.")
         }
-        print("통과: OBS 가상 카메라에서 가로·세로·가로 전환을 확인했습니다.")
+        print("통과: WildWebCam 카메라에서 가로·세로·가로 전환을 확인했습니다.")
     }
 
     private static func makeFrame(_ pattern: Pattern) throws -> CVPixelBuffer {
@@ -144,7 +143,7 @@ struct CameraRoundTrip {
 
     // Match only the known virtual camera. There is deliberately no default
     // device fallback and no AVCaptureSession that could open a physical camera.
-    private static func findOBS() throws -> CMIODeviceID {
+    private static func findCamera() throws -> CMIODeviceID {
         for id in try ids(CMIOObjectID(kCMIOObjectSystemObject), kCMIOHardwarePropertyDevices) {
             var property = address(kCMIODevicePropertyDeviceUID)
             var value: Unmanaged<CFString>?
@@ -152,9 +151,9 @@ struct CameraRoundTrip {
             let size = UInt32(MemoryLayout.size(ofValue: value))
             guard CMIOObjectGetPropertyData(id, &property, 0, nil, size, &used, &value) == noErr,
                   let uid = value?.takeRetainedValue() else { continue }
-            if (uid as String).uppercased() == obsUID { return id }
+            if (uid as String).uppercased() == CameraOutput.deviceUID { return id }
         }
-        throw Failure("OBS Virtual Camera를 찾지 못했습니다.")
+        throw Failure("WildWebCam를 찾지 못했습니다.")
     }
 
     private static func requireIdle(_ device: CMIODeviceID) throws {
@@ -163,7 +162,7 @@ struct CameraRoundTrip {
         let size = UInt32(MemoryLayout.size(ofValue: busy))
         guard CMIOObjectGetPropertyData(device, &property, 0, nil, size, &used, &busy) == noErr,
               used == size, busy == 0 else {
-            throw Failure("OBS Virtual Camera가 사용 중이거나 상태를 확인할 수 없어 검사를 중단했습니다.")
+            throw Failure("WildWebCam가 사용 중이거나 상태를 확인할 수 없어 검사를 중단했습니다.")
         }
     }
 
