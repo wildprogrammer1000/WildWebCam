@@ -1,4 +1,12 @@
 import Contact from "./Contact";
+import { pageMetadata } from "../seo";
+
+export const metadata = pageMetadata(
+  "/privacy",
+  "개인정보 처리방침 | WildWebCam",
+  "WildWebCam의 카메라 영상 전송과 기기 인증 방식, Android 및 iOS 테스트 참여 시 개인정보 처리와 삭제 방법을 안내합니다.",
+);
+
 export default function Privacy() {
   return (
     <main className="wrap block privacy">

@@ -13,6 +13,18 @@ import {
 } from "lucide-react";
 import { siApple, siAndroid } from "simple-icons";
 import Tester from "./Tester";
+import { origin, pageMetadata } from "./seo";
+
+const description =
+  "아이폰이나 안드로이드 스마트폰을 USB 또는 Wi-Fi로 Mac에 연결해 OBS 방송용 웹캠으로 사용하세요. WildWebCam macOS 앱 다운로드와 설치 방법, 모바일 테스트 참여 방법을 안내합니다.";
+
+export const metadata = {
+  ...pageMetadata("/", "WildWebCam | 스마트폰을 Mac용 OBS 웹캠으로", description),
+  verification: {
+    google: "t8a9wV4j9doU4ru3ij34pT0M9GEL7_RL6vY-JIdzwlI",
+    other: { "naver-site-verification": "922d180f0822e37bd4bd986f1bbfb3fab507ac5b" },
+  },
+};
 
 const file = "/downloads/WildWebCam-0.2.0.dmg";
 function Preview() {
@@ -59,6 +71,22 @@ function Preview() {
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "WildWebCam",
+            description,
+            url: origin + "/",
+            image: origin + "/wildwebcam.png",
+            applicationCategory: "MultimediaApplication",
+            operatingSystem: "macOS 14+",
+            downloadUrl: origin + file,
+          }),
+        }}
+      />
       <header>
         <div className="wrap bar">
           <a href="#" className="brand">
