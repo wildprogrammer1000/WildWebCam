@@ -150,11 +150,11 @@ export default function Home() {
               마세요.
             </li>
             <li>
-              <h3>스마트폰 연결하기</h3>모바일 앱은 현재 테스터 신청을 받고
-              있습니다. 초대 후 앱을 설치하고 카메라 접근을 허용하세요. 같은
-              Wi-Fi 또는 USB로 연결한 뒤 Mac에서 기기를 선택하고 양쪽의 6자리
-              코드를 확인하세요. Android USB 연결에는 ADB와 USB 디버깅이
-              필요합니다.
+              <h3>스마트폰 연결하기</h3>Android는 테스터 그룹에 가입한 뒤 Google
+              Play에서, iOS는 초대 메일을 받은 뒤 TestFlight에서 설치하세요.
+              카메라 접근을 허용하고 같은 Wi-Fi 또는 USB로 연결한 뒤 Mac에서
+              기기를 선택하고 양쪽의 6자리 코드를 확인하세요. Android USB
+              연결에는 ADB와 USB 디버깅이 필요합니다.
             </li>
             <li>
               <h3>OBS에서 웹캠 선택하기</h3>소스 추가 → 비디오 캡처 장치에서

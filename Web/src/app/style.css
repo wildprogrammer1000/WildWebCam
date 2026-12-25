@@ -598,3 +598,49 @@ button:disabled {
 .privacy button {
   margin: 20px 0;
 }
+dialog fieldset {
+  margin-top: 20px;
+  min-width: 0;
+}
+dialog form > p {
+  margin: 18px 0 0;
+}
+.androidSteps p {
+  margin: 20px 0 16px;
+}
+.androidSteps strong {
+  color: #007358;
+}
+.androidSteps ol {
+  margin: 0 0 18px;
+}
+.androidSteps li {
+  margin: 10px 0 0;
+  padding: 0;
+}
+.androidSteps li:before {
+  width: 28px;
+  line-height: 28px;
+  left: 14px;
+  top: calc(50% - 14px);
+  pointer-events: none;
+  font-size: 14px;
+}
+.androidSteps a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 56px;
+  padding: 12px 14px 12px 54px;
+  border: 1px solid #d7e2e8;
+  border-radius: 12px;
+  color: #0d2039;
+  background: #f6f9fb;
+  font-size: 15px;
+  font-weight: 670;
+}
+.androidSteps svg {
+  flex-shrink: 0;
+  color: #007358;
+}

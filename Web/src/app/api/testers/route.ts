@@ -2,7 +2,7 @@ import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 import { z } from "zod";
 
 const registration = z.strictObject({
-  os: z.enum(["iOS", "Android"]),
+  os: z.literal("iOS"),
   name: z
     .string()
     .trim()
