@@ -108,3 +108,10 @@ swiftc Mac/Sources/WildWebCam/CameraOutput.swift Tools/CameraProbe.swift -o .bui
 swiftc Mac/Sources/WildWebCam/CameraOutput.swift Tools/CameraRoundTrip.swift -o .build/roundtrip
 .build/roundtrip --test-pattern
 ```
+
+## 배포용 빌드
+
+- **macOS**: [다운로드 페이지](https://wildwebcam.seungjuh.com/)의 DMG에는 Apple Silicon과 Intel을 모두 지원하는 두 앱이 포함됩니다. 각 앱은 Developer ID 서명과 Apple 공증을 거쳤습니다. 위 개발용 스크립트로 생성한 임시 서명 앱과 구분하세요.
+- **Android**: JDK 17과 Android SDK를 준비하고 새 버전마다 `versionCode`를 올린 뒤 `Tools/build-android-release.sh`를 실행합니다. 기본 키 경로는 `~/.android/wildwebcam`이며, 다른 컴퓨터에서는 `WILDWEBCAM_SIGNING_DIR`에 기존 업로드 키 디렉터리를 지정하세요. 디렉터리에는 `upload.p12`(별칭 `upload`)와 암호 파일 `password`가 필요합니다. 둘 다 저장소 밖에 보관하고 안전하게 백업하세요. 이 스크립트는 AAB 서명과 검증까지만 수행합니다.
+- **iOS**: 번들 ID는 `com.wildsoft.relaycam`입니다. App Store Connect에 같은 번들 ID로 앱을 등록한 후 Xcode에서 Archive → Distribute App → App Store Connect로 업로드합니다. 후속 빌드에는 새 빌드 번호를 사용하세요.
+- **웹**: [배포 설정](./deploy/README.md)을 참고하세요. 웹 자동 배포는 앱 스토어 제출이나 새 DMG 게시를 수행하지 않습니다.
